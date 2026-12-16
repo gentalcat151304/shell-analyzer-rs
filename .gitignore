@@ -1,0 +1,6 @@
+/target
+agent/build
+*.class
+!assets/Loader.class
+deploy.cmd
+tests/local.env

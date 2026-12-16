@@ -1,0 +1,23 @@
+[package]
+name = "shell-analyzer-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Java memshell analyzer GUI (gpui)"
+
+[[bin]]
+name = "shell-analyzer-gui"
+path = "src/main.rs"
+
+[dependencies]
+shell-analyzer-engine = { path = "../engine" }
+gpui = "0.2.2"
+gpui-component = "0.5.1"
+anyhow = { workspace = true }
+regex = "1"
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# 取本机时区偏移用于日志时间戳（发布时间戳而非固定 UTC+8）
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Time"] }

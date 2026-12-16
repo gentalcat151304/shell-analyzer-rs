@@ -1,0 +1,19 @@
+[package]
+name = "shell-analyzer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Java memshell analyzer CLI (engine + gpui GUI share the engine crate)"
+
+[[bin]]
+name = "shell-analyzer"
+path = "src/main.rs"
+
+[dependencies]
+shell-analyzer-engine = { path = "../engine" }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

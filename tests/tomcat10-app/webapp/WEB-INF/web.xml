@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+    <display-name>shelltest</display-name>
+
+    <listener>
+        <listener-class>shelltest.ValveInstaller</listener-class>
+    </listener>
+    <listener>
+        <listener-class>shelltest.FakeListenerShellJakarta</listener-class>
+    </listener>
+
+    <filter>
+        <filter-name>mem</filter-name>
+        <filter-class>shelltest.FakeFilterShellJakarta</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>mem</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>cmd</filter-name>
+        <filter-class>shelltest.CmdFilterShellJakarta</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>cmd</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <servlet>
+        <servlet-name>shell</servlet-name>
+        <servlet-class>shelltest.FakeServletShellJakarta</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>shell</servlet-name>
+        <url-pattern>/shell</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>cmdsh</servlet-name>
+        <servlet-class>shelltest.CmdServletShellJakarta</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>cmdsh</servlet-name>
+        <url-pattern>/cmdsh</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>state</servlet-name>
+        <servlet-class>shelltest.StateServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>state</servlet-name>
+        <url-pattern>/state</url-pattern>
+    </servlet-mapping>
+</web-app>
